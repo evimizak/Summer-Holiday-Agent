@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>☀️ Summer Holiday Agent 2025</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.4.0/dist/tabler-icons.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --hk: #E8423A;
+    --cph: #2B5CE6;
+    --sun: #F5A623;
+    --dark: #0F1117;
+    --card: #1A1D27;
+    --card2: #22263A;
+    --border: rgba(255,255,255,0.08);
+    --text: #F0F2FF;
+    --muted: #8890B0;
+    --green: #2DD4A0;
+    --font-display: 'Dela Gothic One', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: var(--dark); color: var(--text); font-family: var(--font-body); }
+
+  /* ── SETUP SCREEN ── */
+  #setup-screen {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px;
+    background: radial-gradient(ellipse at 20% 20%, rgba(232,66,58,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 80%, rgba(43,92,230,0.15) 0%, transparent 60%),
+                var(--dark);
+  }
+  #setup-screen h1 { font-family: var(--font-display); font-size: clamp(28px,6vw,52px); text-align: center; line-height: 1.1; margin-bottom: 8px; }
+  #setup-screen h1 span.hk { color: var(--hk); }
+  #setup-screen h1 span.cph { color: var(--cph); }
+  #setup-screen p { color: var(--muted); text-align: center; font-size: 15px; margin-bottom: 32px; max-width: 400px; }
+  .setup-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; width: 100%; max-width: 440px; }
+  .setup-card label { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 6px; }
+  .setup-card input { width: 100%; background: var(--card2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; color: var(--text); font-family: var(--font-body); font-size: 14px; margin-bottom: 16px; outline: none; transition: border-color 0.2s; }
+  .setup-card input:focus { border-color: var(--sun); }
+  .setup-card .hint { font-size: 12px; color: var(--muted); margin-top: -10px; margin-bottom: 16px; }
+  .btn-primary { width: 100%; background: var(--sun); color: var(--dark); border: none; border-radius: var(--radius-sm); padding: 14px; font-family: var(--font-display); font-size: 15px; cursor: pointer; transition: opacity 0.2s, transform 0.1s; }
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+
+  /* ── MAIN APP ── */
+  #app { display: none; flex-direction: column; height: 100vh; max-width: 800px; margin: 0 auto; }
+
+  /* header */
+  .app-header { padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+  .app-header .logo { font-family: var(--font-display); font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .app-header .logo .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sun); display: inline-block; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+  .app-header .greeting { font-size: 13px; color: var(--muted); }
+
+  /* tabs */
+  .tabs { display: flex; border-bottom: 1px solid var(--border); flex-shrink: 0; background: var(--dark); overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn { flex: 1; min-width: 60px; padding: 12px 8px 10px; border: none; background: none; color: var(--muted); font-family: var(--font-body); font-size: 11px; font-weight: 500; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; white-space: nowrap; }
+  .tab-btn i { font-size: 20px; }
+  .tab-btn.active { color: var(--text); border-bottom-color: var(--sun); }
+  .tab-btn:hover:not(.active) { color: var(--text); }
+
+  /* panels */
+  .panel { display: none; flex: 1; overflow-y: auto; padding: 16px; flex-direction: column; gap: 14px; }
+  .panel.active { display: flex; }
+
+  /* cards */
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
+  .card-title { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+
+  /* chat */
+  .chat-wrap { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+  .chat-messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-bottom: 4px; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+  .msg { padding: 12px 16px; border-radius: var(--radius); font-size: 14px; line-height: 1.6; max-width: 86%; animation: fadeUp 0.2s ease; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+  .msg.user { background: var(--cph); align-self: flex-end; border-bottom-right-radius: 4px; }
+  .msg.ai { background: var(--card2); border: 1px solid var(--border); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .msg.thinking { color: var(--muted); font-style: italic; font-size: 13px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 8px; }
+  .chip { font-size: 12px; padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border); background: var(--card2); cursor: pointer; color: var(--muted); white-space: nowrap; transition: all 0.15s; }
+  .chip:hover { border-color: var(--sun); color: var(--sun); }
+  .chat-input-row { display: flex; gap: 8px; margin-top: 8px; }
+  .chat-input-row input { flex: 1; background: var(--card2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; color: var(--text); font-family: var(--font-body); font-size: 14px; outline: none; transition: border-color 0.2s; }
+  .chat-input-row input:focus { border-color: var(--cph); }
+  .chat-input-row button { background: var(--cph); color: white; border: none; border-radius: var(--radius-sm); padding: 12px 18px; font-family: var(--font-display); font-size: 13px; cursor: pointer; transition: opacity 0.2s; flex-shrink: 0; }
+  .chat-input-row button:hover { opacity: 0.85; }
+
+  /* forms */
+  .add-form { display: flex; flex-direction: column; gap: 8px; }
+  .form-row { display: flex; gap: 8px; }
+  .form-row > * { flex: 1; min-width: 0; }
+  input[type=text], input[type=date], input[type=time], select {
+    background: var(--card2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 10px 12px; color: var(--text); font-family: var(--font-body); font-size: 13px;
+    outline: none; transition: border-color 0.2s; width: 100%;
+  }
+  input[type=text]:focus, input[type=date]:focus, input[type=time]:focus, select:focus { border-color: var(--sun); }
+  select option { background: var(--card2); }
+  .btn { background: var(--card2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 16px; color: var(--text); font-family: var(--font-body); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.15s; }
+  .btn:hover { border-color: var(--sun); color: var(--sun); }
+  .btn-accent { background: var(--sun); color: var(--dark); border-color: var(--sun); font-weight: 600; }
+  .btn-accent:hover { opacity: 0.9; color: var(--dark); }
+
+  /* stats */
+  .stat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+  .stat-card { background: var(--card2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; text-align: center; }
+  .stat-val { font-family: var(--font-display); font-size: 28px; color: var(--sun); }
+  .stat-label { font-size: 11px; color: var(--muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* booking items */
+  .booking-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .booking-item:last-child { border-bottom: none; }
+  .b-icon { width: 38px; height: 38px; border-radius: var(--radius-sm); background: var(--card2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px; }
+  .b-name { font-size: 14px; font-weight: 500; }
+  .b-detail { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 9px; border-radius: 20px; font-weight: 600; }
+  .badge-ok { background: rgba(45,212,160,0.15); color: var(--green); }
+  .badge-warn { background: rgba(245,166,35,0.15); color: var(--sun); }
+  .badge-info { background: rgba(43,92,230,0.15); color: #7B9FFF; }
+  .del-btn { background: none; border: none; cursor: pointer; color: var(--muted); padding: 4px; margin-left: auto; flex-shrink: 0; font-size: 16px; transition: color 0.15s; }
+  .del-btn:hover { color: var(--hk); }
+
+  /* price rows */
+  .price-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; gap: 8px; }
+  .price-row:last-child { border-bottom: none; }
+
+  /* schedule */
+  .sched-item { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .sched-item:last-child { border-bottom: none; }
+  .sched-date { font-size: 11px; color: var(--muted); width: 72px; flex-shrink: 0; padding-top: 2px; line-height: 1.4; }
+  .sched-title { font-size: 14px; font-weight: 500; }
+  .sched-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* destination pills */
+  .dest-strip { display: flex; gap: 8px; }
+  .dest-pill { flex: 1; border-radius: var(--radius-sm); padding: 12px; text-align: center; font-size: 13px; font-weight: 600; }
+  .dest-pill.hk { background: rgba(232,66,58,0.15); color: var(--hk); border: 1px solid rgba(232,66,58,0.3); }
+  .dest-pill.cph { background: rgba(43,92,230,0.15); color: #7B9FFF; border: 1px solid rgba(43,92,230,0.3); }
+
+  /* itin output */
+  #itin-content { font-size: 14px; line-height: 1.75; color: var(--text); white-space: pre-wrap; }
+
+  .empty { text-align: center; color: var(--muted); font-size: 13px; padding: 24px 0; }
+
+  /* scrollbar */
+  .panel::-webkit-scrollbar { width: 4px; }
+  .panel::-webkit-scrollbar-track { background: transparent; }
+  .panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<!-- SETUP SCREEN -->
+<div id="setup-screen">
+  <h1>☀️ Summer<br/><span class="hk">Hong Kong</span> &<br/><span class="cph">Copenhagen</span></h1>
+  <p>Your family holiday agent for Summer 2025. Enter your Anthropic API key to get started.</p>
+  <div class="setup-card">
+    <label>Anthropic API Key</label>
+    <input type="text" id="api-key-input" placeholder="sk-ant-..." />
+    <p class="hint">Your key stays in your browser — never sent anywhere except the Anthropic API.</p>
+    <label>Your name (optional)</label>
+    <input type="text" id="name-input" placeholder="e.g. Dad / Mum" />
+    <button class="btn-primary" onclick="startApp()">Launch Holiday Agent ↗</button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+  <div class="app-header">
+    <div class="logo"><span class="dot"></span> Holiday Agent</div>
+    <div class="greeting" id="header-greeting">Summer 2025 ☀️</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('chat', this)"><i class="ti ti-sparkles"></i>Agent</button>
+    <button class="tab-btn" onclick="showTab('itinerary', this)"><i class="ti ti-map-2"></i>Itinerary</button>
+    <button class="tab-btn" onclick="showTab('bookings', this)"><i class="ti ti-ticket"></i>Bookings</button>
+    <button class="tab-btn" onclick="showTab('prices', this)"><i class="ti ti-trending-down"></i>Prices</button>
+    <button class="tab-btn" onclick="showTab('schedule', this)"><i class="ti ti-calendar-event"></i>Schedule</button>
+  </div>
+
+  <!-- AGENT TAB -->
+  <div id="panel-chat" class="panel active">
+    <div class="dest-strip">
+      <div class="dest-pill hk">🇭🇰 Hong Kong · July</div>
+      <div class="dest-pill cph">🇩🇰 Copenhagen · August</div>
+    </div>
+    <div class="card chat-wrap" style="flex:1;min-height:0;">
+      <div class="chat-messages" id="chat-messages">
+        <div class="msg ai">Hey! I'm your summer holiday agent ☀️ I know you're heading to <strong>Hong Kong in July</strong> and <strong>Copenhagen in August</strong>. Ask me anything — itinerary ideas, what to pack, activities for the kids, or just check your bookings and schedule!</div>
+      </div>
+      <div class="chip-row">
+        <span class="chip" onclick="sendChip('Plan the best 4 weeks in Hong Kong for a family with kids')">Plan HK family trip</span>
+        <span class="chip" onclick="sendChip('Best things to do with kids in Copenhagen in August')">Kids in Copenhagen</span>
+        <span class="chip" onclick="sendChip('What should we pack for Hong Kong in July?')">Packing list</span>
+        <span class="chip" onclick="sendChip('Give me a summary of all my bookings and upcoming activities')">My summary</span>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" id="chat-input" placeholder="Ask anything about your holiday..." onkeydown="if(event.key==='Enter')sendMessage()" />
+        <button onclick="sendMessage()">Send ↗</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ITINERARY TAB -->
+  <div id="panel-itinerary" class="panel">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-wand"></i> Generate with AI</div>
+      <div class="add-form">
+        <div class="form-row">
+          <input type="text" id="itin-dest" placeholder="Destination (e.g. Hong Kong)" />
+          <input type="text" id="itin-days" placeholder="Days" style="max-width:80px;" />
+        </div>
+        <input type="text" id="itin-prefs" placeholder="Preferences (e.g. family, beaches, food, culture...)" />
+        <button class="btn btn-accent" onclick="generateItinerary()">Generate itinerary ↗</button>
+      </div>
+    </div>
+    <div class="card" id="itin-output" style="display:none;">
+      <div class="card-title"><i class="ti ti-list-details"></i> Your itinerary</div>
+      <div id="itin-content"></div>
+    </div>
+  </div>
+
+  <!-- BOOKINGS TAB -->
+  <div id="panel-bookings" class="panel">
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-val" id="stat-total">0</div><div class="stat-label">Total</div></div>
+      <div class="stat-card"><div class="stat-val" id="stat-confirmed">0</div><div class="stat-label">Confirmed</div></div>
+      <div class="stat-card"><div class="stat-val" id="stat-pending">0</div><div class="stat-label">Pending</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-plus"></i> Add booking</div>
+      <div class="add-form">
+        <div class="form-row">
+          <input type="text" id="b-name" placeholder="Name (e.g. Cathay Pacific HKG–CPH)" />
+          <select id="b-type" style="max-width:130px;">
+            <option value="flight">✈ Flight</option>
+            <option value="hotel">🏨 Hotel</option>
+            <option value="activity">🎡 Activity</option>
+            <option value="car">🚗 Car rental</option>
+            <option value="transfer">🚌 Transfer</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <input type="date" id="b-date" />
+          <input type="text" id="b-ref" placeholder="Ref (optional)" />
+        </div>
+        <div class="form-row">
+          <select id="b-status">
+            <option value="confirmed">✅ Confirmed</option>
+            <option value="pending">⏳ Pending</option>
+            <option value="wishlist">💭 Wishlist</option>
+          </select>
+          <input type="text" id="b-price" placeholder="Cost (optional)" />
+        </div>
+        <button class="btn btn-accent" onclick="addBooking()">Add booking</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-ticket"></i> All bookings</div>
+      <div id="bookings-inner"><div class="empty">No bookings yet — add one above</div></div>
+    </div>
+  </div>
+
+  <!-- PRICES TAB -->
+  <div id="panel-prices" class="panel">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-plus"></i> Track a price</div>
+      <div class="add-form">
+        <div class="form-row">
+          <input type="text" id="p-item" placeholder="e.g. Flight CPH → HKG" />
+          <input type="text" id="p-current" placeholder="Current price" style="max-width:120px;" />
+        </div>
+        <div class="form-row">
+          <input type="text" id="p-target" placeholder="Target price" style="max-width:120px;" />
+          <input type="text" id="p-notes" placeholder="Notes (dates, airline...)" />
+        </div>
+        <button class="btn btn-accent" onclick="addPrice()">Track price</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-chart-line"></i> Tracked prices</div>
+      <div id="prices-inner"><div class="empty">No prices tracked yet</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-bulb"></i> Ask the agent</div>
+      <div class="chip-row">
+        <span class="chip" onclick="sendChipAndSwitch('Cheapest time to fly between Hong Kong and Copenhagen?')">Cheapest HKG ↔ CPH</span>
+        <span class="chip" onclick="sendChipAndSwitch('Tips for finding cheap hotels in Hong Kong in July')">HK hotel tips</span>
+        <span class="chip" onclick="sendChipAndSwitch('Best time to book activities in Copenhagen for August?')">CPH booking timing</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCHEDULE TAB -->
+  <div id="panel-schedule" class="panel">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-plus"></i> Add activity or class</div>
+      <div class="add-form">
+        <div class="form-row">
+          <input type="text" id="s-title" placeholder="Activity name" />
+          <input type="text" id="s-type" placeholder="Type (class, tour, dinner...)" style="max-width:140px;" />
+        </div>
+        <div class="form-row">
+          <input type="date" id="s-date" />
+          <input type="time" id="s-time" />
+          <input type="text" id="s-dur" placeholder="Duration" style="max-width:90px;" />
+        </div>
+        <input type="text" id="s-loc" placeholder="Location / notes" />
+        <button class="btn btn-accent" onclick="addSchedule()">Add to schedule</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-calendar-event"></i> Upcoming activities</div>
+      <div id="schedule-inner"><div class="empty">No activities yet — add one above</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── STATE ──
+let API_KEY = '';
+let userName = '';
+let chatHistory = [];
+let bookings = [], prices = [], schedule = [];
+
+const STORAGE = {
+  apiKey: 'ha_apikey',
+  name: 'ha_name',
+  bookings: 'ha_bookings',
+  prices: 'ha_prices',
+  schedule: 'ha_schedule',
+  history: 'ha_history'
+};
+
+// ── INIT ──
+window.addEventListener('DOMContentLoaded', () => {
+  const savedKey = localStorage.getItem(STORAGE.apiKey);
+  const savedName = localStorage.getItem(STORAGE.name);
+  if (savedKey) {
+    API_KEY = savedKey;
+    userName = savedName || '';
+    loadData();
+    launchApp();
+  }
+});
+
+function startApp() {
+  const key = document.getElementById('api-key-input').value.trim();
+  const name = document.getElementById('name-input').value.trim();
+  if (!key || !key.startsWith('sk-')) {
+    alert('Please enter a valid Anthropic API key (starts with sk-)');
+    return;
+  }
+  API_KEY = key;
+  userName = name;
+  localStorage.setItem(STORAGE.apiKey, key);
+  localStorage.setItem(STORAGE.name, name);
+  loadData();
+  launchApp();
+}
+
+function loadData() {
+  try { bookings = JSON.parse(localStorage.getItem(STORAGE.bookings) || '[]'); } catch(e) { bookings = []; }
+  try { prices = JSON.parse(localStorage.getItem(STORAGE.prices) || '[]'); } catch(e) { prices = []; }
+  try { schedule = JSON.parse(localStorage.getItem(STORAGE.schedule) || '[]'); } catch(e) { schedule = []; }
+  try {
+    chatHistory = JSON.parse(localStorage.getItem(STORAGE.history) || '[]');
+    if (chatHistory.length > 0) {
+      chatHistory.forEach(m => appendMsg(m.role === 'user' ? 'user' : 'ai', m.content));
+    }
+  } catch(e) { chatHistory = []; }
+}
+
+function launchApp() {
+  document.getElementById('setup-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+  if (userName) document.getElementById('header-greeting').textContent = 'Hey ' + userName + ' ☀️';
+  renderBookings(); renderPrices(); renderSchedule();
+}
+
+function save(key, data) {
+  localStorage.setItem(key, JSON.stringify(data));
+}
+
+// ── TABS ──
+function showTab(name, el) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  if (el) el.classList.add('active');
+}
+
+// ── CHAT ──
+function appendMsg(role, text) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  div.innerHTML = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br/>');
+  const container = document.getElementById('chat-messages');
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+  return div;
+}
+
+async function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text || !API_KEY) return;
+  input.value = '';
+  appendMsg('user', text);
+  chatHistory.push({ role: 'user', content: text });
+
+  const thinking = appendMsg('ai thinking', '✦ thinking...');
+
+  const systemPrompt = `You are a helpful, friendly summer holiday AI agent for a family. Context:
+- Hong Kong in July 2025, Copenhagen in August 2025
+- Today: ${new Date().toDateString()}
+- User name: ${userName || 'the user'}
+- Bookings: ${JSON.stringify(bookings)}
+- Tracked prices: ${JSON.stringify(prices)}
+- Schedule/activities: ${JSON.stringify(schedule)}
+
+Be concise, warm and practical. Use bullet points for lists. Reference their actual data when relevant. For kids activities, be enthusiastic!`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': API_KEY, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1000, system: systemPrompt, messages: chatHistory.slice(-14) })
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error.message);
+    const reply = data.content?.[0]?.text || 'Sorry, something went wrong.';
+    thinking.className = 'msg ai';
+    thinking.innerHTML = reply.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br/>');
+    chatHistory.push({ role: 'assistant', content: reply });
+    save(STORAGE.history, chatHistory.slice(-30));
+  } catch(e) {
+    thinking.className = 'msg ai';
+    thinking.textContent = '⚠️ Error: ' + (e.message || 'Could not reach the AI. Check your API key.');
+  }
+  document.getElementById('chat-messages').scrollTop = 999999;
+}
+
+function sendChip(text) {
+  document.getElementById('chat-input').value = text;
+  sendMessage();
+}
+
+function sendChipAndSwitch(text) {
+  showTab('chat', document.querySelector('.tab-btn'));
+  document.querySelectorAll('.tab-btn')[0].classList.add('active');
+  sendChip(text);
+}
+
+// ── ITINERARY ──
+async function generateItinerary() {
+  const dest = document.getElementById('itin-dest').value.trim();
+  const days = document.getElementById('itin-days').value.trim() || '7';
+  const prefs = document.getElementById('itin-prefs').value.trim() || 'family with kids';
+  if (!dest || !API_KEY) return;
+
+  const output = document.getElementById('itin-output');
+  const content = document.getElementById('itin-content');
+  output.style.display = 'block';
+  content.textContent = '✦ Generating your itinerary...';
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': API_KEY, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514', max_tokens: 1200,
+        messages: [{ role: 'user', content: `Create a ${days}-day family summer holiday itinerary for ${dest}. Preferences: ${prefs}. Format as Day 1, Day 2 etc with morning, afternoon, evening suggestions. Include specific real places, food recommendations, and practical tips. Be enthusiastic and kid-friendly!` }]
+      })
+    });
+    const data = await res.json();
+    content.textContent = data.content?.[0]?.text || 'Could not generate itinerary.';
+  } catch(e) { content.textContent = 'Error: ' + e.message; }
+}
+
+// ── BOOKINGS ──
+function addBooking() {
+  const name = document.getElementById('b-name').value.trim();
+  if (!name) return;
+  bookings.push({ id: Date.now(), name, type: document.getElementById('b-type').value, date: document.getElementById('b-date').value, ref: document.getElementById('b-ref').value, status: document.getElementById('b-status').value, price: document.getElementById('b-price').value });
+  ['b-name','b-ref','b-price'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('b-date').value = '';
+  save(STORAGE.bookings, bookings); renderBookings();
+}
+
+function deleteBooking(id) { bookings = bookings.filter(b => b.id !== id); save(STORAGE.bookings, bookings); renderBookings(); }
+
+function renderBookings() {
+  const icons = { flight: 'ti-plane', hotel: 'ti-building', activity: 'ti-ticket', car: 'ti-car', transfer: 'ti-bus' };
+  document.getElementById('stat-total').textContent = bookings.length;
+  document.getElementById('stat-confirmed').textContent = bookings.filter(b => b.status === 'confirmed').length;
+  document.getElementById('stat-pending').textContent = bookings.filter(b => b.status === 'pending').length;
+  const inner = document.getElementById('bookings-inner');
+  if (!bookings.length) { inner.innerHTML = '<div class="empty">No bookings yet</div>'; return; }
+  inner.innerHTML = bookings.sort((a,b) => a.date > b.date ? 1 : -1).map(b => `
+    <div class="booking-item">
+      <div class="b-icon"><i class="ti ${icons[b.type]||'ti-star'}" style="color:var(--muted)"></i></div>
+      <div style="flex:1;">
+        <div class="b-name">${b.name}</div>
+        <div class="b-detail">${b.date||'Date TBD'}${b.ref?' · '+b.ref:''}${b.price?' · '+b.price:''}</div>
+      </div>
+      <span class="badge ${b.status==='confirmed'?'badge-ok':b.status==='pending'?'badge-warn':'badge-info'}">${b.status}</span>
+      <button class="del-btn" onclick="deleteBooking(${b.id})"><i class="ti ti-x"></i></button>
+    </div>`).join('');
+}
+
+// ── PRICES ──
+function addPrice() {
+  const item = document.getElementById('p-item').value.trim();
+  if (!item) return;
+  prices.push({ id: Date.now(), item, current: document.getElementById('p-current').value, target: document.getElementById('p-target').value, notes: document.getElementById('p-notes').value, added: new Date().toLocaleDateString() });
+  ['p-item','p-current','p-target','p-notes'].forEach(id => document.getElementById(id).value = '');
+  save(STORAGE.prices, prices); renderPrices();
+}
+
+function deletePrice(id) { prices = prices.filter(p => p.id !== id); save(STORAGE.prices, prices); renderPrices(); }
+
+function renderPrices() {
+  const inner = document.getElementById('prices-inner');
+  if (!prices.length) { inner.innerHTML = '<div class="empty">No prices tracked yet</div>'; return; }
+  inner.innerHTML = prices.map(p => {
+    const atTarget = p.current && p.target && parseFloat(p.current.replace(/[^0-9.]/g,'')) <= parseFloat(p.target.replace(/[^0-9.]/g,''));
+    return `<div class="price-row">
+      <div>
+        <div style="font-weight:500;">${p.item}</div>
+        <div style="font-size:12px;color:var(--muted);">${p.notes||''} · Added ${p.added}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+        ${p.current?`<span style="font-weight:600;">${p.current}</span>`:''}
+        ${p.target?`<span class="badge ${atTarget?'badge-ok':'badge-warn'}">Target: ${p.target}</span>`:''}
+        <button class="del-btn" onclick="deletePrice(${p.id})"><i class="ti ti-x"></i></button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── SCHEDULE ──
+function addSchedule() {
+  const title = document.getElementById('s-title').value.trim();
+  if (!title) return;
+  schedule.push({ id: Date.now(), title, type: document.getElementById('s-type').value, date: document.getElementById('s-date').value, time: document.getElementById('s-time').value, duration: document.getElementById('s-dur').value, notes: document.getElementById('s-loc').value });
+  ['s-title','s-type','s-dur','s-loc'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('s-date').value = ''; document.getElementById('s-time').value = '';
+  save(STORAGE.schedule, schedule); renderSchedule();
+}
+
+function deleteSchedule(id) { schedule = schedule.filter(s => s.id !== id); save(STORAGE.schedule, schedule); renderSchedule(); }
+
+function renderSchedule() {
+  const inner = document.getElementById('schedule-inner');
+  if (!schedule.length) { inner.innerHTML = '<div class="empty">No activities yet</div>'; return; }
+  const today = new Date().toISOString().split('T')[0];
+  const sorted = [...schedule].sort((a,b) => (!a.date?1:!b.date?-1:a.date>b.date?1:-1));
+  inner.innerHTML = sorted.map(s => {
+    const isPast = s.date && s.date < today;
+    const d = s.date ? new Date(s.date + 'T12:00:00') : null;
+    const dateStr = d ? d.toLocaleDateString('en',{month:'short',day:'numeric'}) : 'TBD';
+    return `<div class="sched-item" style="${isPast?'opacity:0.45;':''}" >
+      <div class="sched-date">${dateStr}${s.time?'<br/>'+s.time:''}</div>
+      <div style="flex:1;">
+        <div class="sched-title">${s.title} ${s.type?`<span class="badge badge-info">${s.type}</span>`:''}</div>
+        <div class="sched-sub">${s.duration?s.duration+' · ':''}${s.notes||''}</div>
+      </div>
+      <button class="del-btn" onclick="deleteSchedule(${s.id})"><i class="ti ti-x"></i></button>
+    </div>`;
+  }).join('');
+}
+</script>
+</body>
+</html>
